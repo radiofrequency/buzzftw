@@ -14,6 +14,7 @@ import {
   allTags,
   marketplaceStats,
 } from "../data/marketplace-communities";
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd } from "../lib/site-seo";
 
 const top = topCommunities();
 const fresh = newCommunities();
@@ -24,8 +25,9 @@ const stats = marketplaceStats();
 ---
 
 <BaseLayout
-  title="BuzzFTW — Buzz Community Marketplace"
-  description="Discover Buzz communities and launch your own on BuzzFTW — public marketplace hives or private invite-only workspaces for humans and agents."
+  title={HOME_TITLE}
+  description={HOME_DESCRIPTION}
+  jsonLd={homeJsonLd(allCommunities())}
 >
   <Nav />
   <main id="main" class="market">
