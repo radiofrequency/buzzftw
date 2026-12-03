@@ -4,7 +4,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export AWS_REGION="${AWS_REGION:-us-west-2}"
-export SITE_URL="${SITE_URL:-https://www.buzzftw.com}"
+export SITE_URL="${SITE_URL:-https://buzzftw.com}"
 export PUBLIC_GA_MEASUREMENT_ID="${PUBLIC_GA_MEASUREMENT_ID:-G-E7WE8T494E}"
 # Root site on custom domain — no /folstad-site base path
 unset BASE_PATH || true
