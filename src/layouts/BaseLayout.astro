@@ -1,14 +1,18 @@
 ---
 import "../styles/global.css";
+import { serializeJsonLd, type JsonLdDocument } from "../lib/site-seo";
 
 interface Props {
   title?: string;
   description?: string;
+  /** schema.org JSON-LD for this page. Rendered in the head when provided. */
+  jsonLd?: JsonLdDocument;
 }
 
 const {
   title = "BuzzFTW — Buzz Community Marketplace",
   description = "Discover Buzz communities and launch public or private relays on BuzzFTW for humans and agents.",
+  jsonLd,
 } = Astro.props;
 
 const siteOrigin = Astro.site?.origin ?? "https://www.buzzftw.com";
@@ -48,12 +52,17 @@ const gaId =
     <meta property="og:image:height" content="1024" />
     <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:site" content="@RyanFrequency" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+      )
+    }
 
     <link rel="manifest" href={`${import.meta.env.BASE_URL}site.webmanifest`} />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="any" />
